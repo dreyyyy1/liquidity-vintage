@@ -70,8 +70,10 @@ Narration:
 
 Screen: go home to paste-a-pool, then scroll to methodology.
 
-If a server-side CoinGecko key has been added and live lookup has been tested, paste one tested
-PumpSwap or Meteora DAMM v2 pool address and show the result. Narration:
+Live lookup was tested in deployment on 12 December 2026 (WHX curated page and TROLL / SOL,
+`4w2cysotX6czaUGmmWg13hDpY4QEMG2CzeKYEQyK9Ama`, a PumpSwap pool outside the snapshot, both labelled
+live). Paste that tested address and show the result. Note curated pool pages are now live too, so
+recheck every spoken number against the screen at recording time. Narration:
 
 > You can paste another supported Solana pool and get the same vintage, with the same limits.
 

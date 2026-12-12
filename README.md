@@ -121,12 +121,14 @@ timeout per request, 5-page/250-event cap, 5-minute server cache) and falls back
 snapshot on failure. Without a key, a pasted pool outside the snapshot shows an honest "live lookup
 needs the server key" state.
 
-Status of the live path, plainly: the pool-by-address endpoint was tested live once on 2026-12-12
-(HTTP 200, response cached under `data/probe-cache/`), the liquidity-events endpoint supplied the
-whole snapshot, and the adapter logic is mock-tested end to end. The app's own Node `fetch` transport
-has not yet been exercised in a deployment environment, because no key has been placed in one.
-(On the development VM, Python HTTP clients hung against `pro-api.coingecko.com` while curl worked,
-so the probe used curl. That is a different environment from a Node deployment.)
+Status of the live path, plainly: proven in deployment on 2026-12-12. After the key holder added
+the server-side Production variable and redeployed, the app's own Node `fetch` transport returned
+labelled live CoinGecko data for the curated WHX / ANTFUN pool and for TROLL / SOL
+(`4w2cysotX6czaUGmmWg13hDpY4QEMG2CzeKYEQyK9Ama`, PumpSwap), a supported pool outside the snapshot
+(29 events at 17:21 UTC), plus clean invalid-address and pool-not-found states. Home and screenshots
+remain the labelled 15:39 UTC snapshot; live pool pages say so and use the live lookup price, so
+their multiples can differ slightly from the snapshot figures above. The adapter logic is also
+mock-tested end to end.
 
 ## Tests
 
