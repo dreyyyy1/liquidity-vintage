@@ -1,0 +1,21 @@
+{
+  "name": "liquidity-vintage",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev",
+    "snapshot": "node scripts/build-snapshot.mjs",
+    "start": "next start",
+    "test": "node --test \"tests/*.test.mjs\""
+  },
+  "version": "1.0.0",
+  "dependencies": {
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
+  },
+  "type": "module",
+  "description": "Gross liquidity-flow vintage for Solana PumpSwap and Meteora DAMM v2 pools, from CoinGecko Onchain liquidity events.",
+  "license": "MIT"
+}
