@@ -15,25 +15,25 @@ Trading & Financial Markets. Data by [CoinGecko](https://www.coingecko.com).
 
 ## Screenshots
 
-Real screenshots of the app before the "Before you LP" checklist was deployed on 13 December 2026,
-so the checklist now live on every pool page is not pictured below. Snapshot fetched
-**2026-12-12, 15:38–15:39 UTC**; multiples are versus the labelled snapshot price, not a live price.
+Real screenshots of the live app with the "Before you LP" checklist, deployed 13 December 2026.
+Snapshot fetched **2026-12-12, 15:38–15:39 UTC**; multiples are versus the labelled snapshot
+price, not a live price.
 
 ![Liquidity Vintage home page: at what prices did this pool's liquidity arrive and leave, with the WHX example showing dollar-weighted adds at 3.17x the snapshot price](docs/screenshots/01-home.png)
 
 *Home: the WHX headline. Snapshot 2026-12-12 15:39 UTC.*
 
-![WHX ANTFUN pool page showing at-a-glance vintage, key numbers, and USD-weighted price bands with all gross adds above double the snapshot price](docs/screenshots/02-whx-vintage.png)
+![WHX ANTFUN pool page showing the Before you LP checklist with adds at 3.17x the snapshot price, top three senders at 82.5 percent, and recent removes at 36.8 percent of displayed reserve](docs/screenshots-before-lp-v2/before-lp-v2-whx-desktop.png)
 
-*WHX / ANTFUN: at a glance, key numbers, and price-band evidence. Snapshot 2026-12-12 15:39 UTC.*
+*WHX / ANTFUN: the "Before you LP" checklist, adds far above the shown price, sender concentration, and recent removes. Snapshot 2026-12-12 15:39 UTC.*
 
-![ETCHY WBTC pool page with a truncated-history warning for the newest 250 events and dollar-weighted adds at 0.23x the snapshot price](docs/screenshots/03-etchy-truncated.png)
+![ETCHY WBTC pool page showing the Before you LP checklist, truncated history at the newest 250 events, and dollar-weighted adds at 0.23x the snapshot price](docs/screenshots-before-lp-v2/before-lp-v2-etchy-desktop.png)
 
 *ETCHY / WBTC: the opposite vintage, labelled truncated. Snapshot 2026-12-12 15:39 UTC.*
 
-![XFEE sender concentration showing one sender at 78.3 percent of gross flow, above the event table with dust filter, sort controls, and Solana transaction links](docs/screenshots/04-xfee-concentration-events.png)
+![XFEE pool page showing the Before you LP checklist with one sender at 78.3 percent of gross flow and adds at 0.98x the snapshot price](docs/screenshots-before-lp-v2/before-lp-v2-xfee-desktop.png)
 
-*XFEE / SOL: sender concentration and the events behind the numbers. Snapshot 2026-12-12 15:39 UTC.*
+*XFEE / SOL: calm on price, concentrated by sender. Snapshot 2026-12-12 15:39 UTC.*
 
 ## The 30-second demo
 
@@ -138,10 +138,8 @@ mock-tested end to end.
 
 Status, 13 December 2026: the "Before you LP" checklist is live in production at
 https://liquidity-vintage.vercel.app (verified 2026-12-13 17:33 UTC on WHX, ETCHY, XFEE, and the
-non-snapshot TROLL / SOL pool), with 28 tests passing. The demo posted on X on 13 December 2026
-(https://x.com/tayonweb/status/2132161288163807538) was recorded before the checklist was added,
-so that video does not show the checklist. A new demo showing the checklist has been approved and will replace that post. Check the
-live deployment itself for the current UI.
+non-snapshot TROLL / SOL pool), with 28 tests passing. The current demo on X
+(https://x.com/tayonweb/status/2132179217043325078) shows the checklist.
 
 ## Tests
 
