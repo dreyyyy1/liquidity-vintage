@@ -33,6 +33,7 @@ export function Methodology() {
       <div><p className="method-no">04</p><h3>Senders, not owners</h3><p>Concentration groups gross flow by transaction sender. A sender can be a wallet, router, or program, and gross share is not current ownership. Every event and cohort links to its Solana transaction where a tx hash exists, so you can check the chain yourself.</p></div>
       <div><p className="method-no">05</p><h3>Coverage limits</h3><p>CoinGecko liquidity-event coverage is Solana PumpSwap and Meteora DAMM v2, with history beginning May 2026. Some real pools return sparse or zero events; those states are shown as they are, not filled in.</p></div>
       <div><p className="method-no">06</p><h3>Dollar-weighted price</h3><p>&ldquo;VW&rdquo; weights each event price by its gross USD, so big moves count more than dust. Compared with the shown price it answers one narrow question: at roughly what price did the money that moved, move? It is not a cost basis for anyone still in the pool.</p></div>
+      <div><p className="method-no">07</p><h3>Before you LP</h3><p>Five mechanical checks use only the shown events and pool fields: adds far above the shown price, sender concentration, removes in the 30 days ending at the data timestamp, coverage and dust, and depth still to prove. Every threshold is printed beside its row. A flag means investigate, not avoid; sparse history is not cleared, and there is no combined score or verdict.</p></div>
     </div>
   );
 }

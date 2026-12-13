@@ -4,7 +4,9 @@
 
 A reserve number only shows a Solana pool as it stands. Liquidity Vintage replays the liquidity
 adds and removes CoinGecko returns for the pool (the newest 250 at most), so a trader or LP can see what price the money moved
-at, when it moved, and how few senders moved it, then open the Solana transaction behind it.
+at, when it moved, and how few senders moved it, then open the Solana transaction behind it. A
+"Before you LP" checklist turns that shown history into what to verify next, without a score or
+buy/avoid verdict.
 
 Built during the Long Tail CoinGecko API Hackathon (new project, built from 1 Dec 2026 onwards),
 Trading & Financial Markets. Data by [CoinGecko](https://www.coingecko.com).
@@ -13,8 +15,9 @@ Trading & Financial Markets. Data by [CoinGecko](https://www.coingecko.com).
 
 ## Screenshots
 
-Real screenshots of the app. Snapshot fetched **2026-12-12, 15:38–15:39 UTC**; multiples are
-versus the labelled snapshot price, not a live price.
+Real screenshots of the app before the "Before you LP" checklist was deployed on 13 December 2026,
+so the checklist now live on every pool page is not pictured below. Snapshot fetched
+**2026-12-12, 15:38–15:39 UTC**; multiples are versus the labelled snapshot price, not a live price.
 
 ![Liquidity Vintage home page: at what prices did this pool's liquidity arrive and leave, with the WHX example showing dollar-weighted adds at 3.17x the snapshot price](docs/screenshots/01-home.png)
 
@@ -56,8 +59,9 @@ price, never a live price.
 Then paste any Solana PumpSwap or Meteora DAMM v2 pool address, or open the two coverage examples:
 RTP.BET / SOL returned zero events and JOB / SOL returned two. Both are shown as they are.
 
-Each pool page answers three questions first (at what price, when, how concentrated), then shows
-the evidence: USD-weighted price bands, monthly cohorts, sender concentration, and every shown event with
+Each pool page answers three questions first (at what price, when, how concentrated), then gives a
+five-row "Before you LP" checklist and the evidence behind it: USD-weighted price bands, monthly
+cohorts, sender concentration, and every shown event with
 a working dust filter, add/remove split, sort, and a Solscan transaction link where a hash exists.
 
 ## Why CoinGecko makes this possible
@@ -79,7 +83,9 @@ These are enforced in the copy, not just intended:
 - **Gross liquidity-flow vintage only.** Never the age or ownership of current liquidity: liquidity
   is fungible, swaps move reserves between events, and history before May 2026 is unavailable. A
   dollar-weighted add price is not a cost basis for anyone still in the pool.
-- No score, fee-APR planner, IL calculator, alert, or best-pool ranking. Not financial advice.
+- No score, buy/avoid verdict, fee-APR planner, IL calculator, alert, or best-pool ranking. Not
+  financial advice. Checklist flags are mechanical prompts to investigate, with every threshold
+  printed beside its row; sparse history is never cleared by a ratio.
 - Solana PumpSwap + Meteora DAMM v2 coverage, history from **May 2026**, capped at 5 pages /
   250 events per pool with truncation labelled on the card, the pool page, and the at-a-glance story.
 - Sparse (<30 events) and empty pools are shown as they are. Bands are USD-weighted so dust cannot
@@ -99,7 +105,7 @@ These are enforced in the copy, not just intended:
 
 ```bash
 npm install
-npm test            # 17 mock + snapshot tests, no key, no network
+npm test            # 28 mock, checklist + snapshot tests, no key, no network
 npm run build
 npm start           # or: npm run dev
 ```
@@ -130,6 +136,13 @@ remain the labelled 15:39 UTC snapshot; live pool pages say so and use the live 
 their multiples can differ slightly from the snapshot figures above. The adapter logic is also
 mock-tested end to end.
 
+Status, 13 December 2026: the "Before you LP" checklist is live in production at
+https://liquidity-vintage.vercel.app (verified 2026-12-13 17:33 UTC on WHX, ETCHY, XFEE, and the
+non-snapshot TROLL / SOL pool), with 28 tests passing. The demo posted on X on 13 December 2026
+(https://x.com/tayonweb/status/2132161288163807538) was recorded before the checklist was added,
+so that video does not show the checklist. A new demo showing the checklist has been approved and will replace that post. Check the
+live deployment itself for the current UI.
+
 ## Tests
 
 ```bash
@@ -144,6 +157,9 @@ npm test    # node --test "tests/*.test.mjs"  (Node built-in runner, no extra de
 - `tests/snapshot.test.mjs` — pins the demo numbers above, the coverage examples, and the snapshot
   window to `data/snapshot.json`. Refreshing the snapshot fails these loudly instead of leaving
   stale copy.
+- `tests/checklist.test.mjs` — the published "Before you LP" thresholds, WHX/ETCHY/XFEE and
+  sparse/empty outputs, unpriced adds, the exact 30-day boundary, truncation inside that window,
+  and missing reserve or timestamp states.
 
 ## How the CoinGecko API is used
 
@@ -180,7 +196,16 @@ no signing.
   window as the bands.
 - Monthly cohorts group gross flow by UTC month; sender concentration groups gross flow by
   `tx_from_address`.
-- Calculations live in `lib/vintage.js` and run identically on snapshot and live data.
+- "Before you LP" has five rows, derived only from the shown events and pool fields. Price flags
+  at dollar-weighted adds of at least 1.50x or at least 25% of priced gross adds above 2x;
+  concentration at one sender over 50% of gross flow or the top three at least 80%; recent removes
+  at gross removes of at least 10% of displayed reserve in the 30 days ending at the labelled data
+  timestamp; coverage at truncation or at least 50% of events under $100. Ratio rows need 30 shown
+  events, and the price row also needs 5 priced adds. Depth has no pass state, because a reported
+  reserve is not executable depth. A truncated page cannot clear recent removes when the cap may
+  have omitted older events inside the 30-day window.
+- Calculations live in `lib/vintage.js` and `lib/checklist.js` and run identically on snapshot and
+  live data.
 - Accessibility: meaning is never colour-only (+/− labels, solid vs striped bars, figures beside
   every bar), text contrast on panels is 6.7:1 or better, and there are focus rings, a skip link,
   table captions and column scopes, `aria-pressed` filter buttons, a live result count, loading and
@@ -192,6 +217,7 @@ no signing.
 app/                    home, /pool/[address] (+ loading), error, not-found (Next.js, JavaScript)
 components/             pool search, event table (dust/kind/sort controls), shared UI
 lib/vintage.js          pure vintage calculations
+lib/checklist.js        published Before you LP rules over the shown events
 lib/coingecko-adapter.js  parsing, pagination cap, fallback decisions (no key, no network)
 lib/coingecko.server.js   server-only transport; the only module that reads the key
 lib/snapshot.js         cached snapshot loader

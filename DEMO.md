@@ -9,6 +9,21 @@ recheck every number below against the screen first. Do not record stale numbers
 Target: about 2 minutes 45 seconds. Record at a calm pace. If a take runs long, use the 90-second
 cut at the end rather than speeding up the voice.
 
+Status, 13 December 2026: the "Before you LP" checklist is approved and live in production at
+https://liquidity-vintage.vercel.app (verified 2026-12-13 17:33 UTC; 28 tests passing). The demo
+posted on X that day (https://x.com/tayonweb/status/2132161288163807538) was recorded before it,
+so that video does **not** show the checklist. Do not describe the posted video as showing it. A
+new demo showing the checklist has been approved and will replace that post. For the
+re-record, show the WHX checklist after At a glance and use this line, after rechecking the numbers
+on screen at recording time (live pool pages move: at 17:33 UTC on 13 Dec, WHX was 3.14x with 51
+events and flagged price, sender concentration, and recent removes; ETCHY was 0.25x, 250 events
+truncated, 207 of 250 under $100; XFEE was 1.02x with 209 events, not the 207 in the snapshot):
+
+> Before you LP turns that history into five checks, with the rule and evidence on every row. WHX
+> flags adds far above the shown price, concentrated senders, and recent removes. It does not give
+> a score or tell you to avoid the pool. It tells you what to verify next, including current LP
+> holders, locks, and an exit quote at your size.
+
 ## Main cut, up to 3 minutes
 
 ### 0:00 to 0:20, home page

@@ -250,6 +250,32 @@ button.ghost:hover{background:var(--sand)}
 .stat-grid small{font-size:12px;line-height:1.45;display:block}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:clamp(18px,2.6vw,30px)}
 
+/* ---------- before you LP ---------- */
+.checklist-head{margin-bottom:18px}
+.lp-checklist{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);
+  border-top:5px solid var(--ink);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.lp-check{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding:24px 28px;border-bottom:1px solid var(--line2)}
+.lp-check:last-child{border-bottom:0}
+.lp-check-status{display:flex;align-items:flex-start;gap:10px;font-size:12.5px;font-weight:850;
+  line-height:1.35;text-transform:uppercase;letter-spacing:.07em;padding-top:2px}
+.lp-check-mark{display:inline-flex;flex:none;align-items:center;justify-content:center;width:28px;height:28px;
+  border:1.5px solid currentColor;border-radius:50%;font-size:16px;line-height:1}
+.lp-check.flag .lp-check-status{color:var(--coral-text)}
+.lp-check.flag{background:linear-gradient(90deg,rgba(251,227,220,.62),transparent 42%)}
+.lp-check.clear .lp-check-status{color:var(--teal-text)}
+.lp-check.insufficient .lp-check-status{color:var(--amber-text)}
+.lp-check.verify .lp-check-status{color:var(--link)}
+.lp-check-body{min-width:0}
+.lp-check-no{float:right;margin:0 0 8px 18px;font-family:var(--font-display),Georgia,serif;
+  font-style:italic;font-size:18px;color:var(--coral-text)}
+.lp-check h3{font-family:var(--font-display),Georgia,serif;font-size:24px;font-weight:640;line-height:1.12;margin:0 0 8px;padding-right:48px}
+.lp-check p{margin:0}
+.lp-check-evidence{color:#33465f;font-size:15.5px;line-height:1.62;font-variant-numeric:tabular-nums}
+.lp-check-evidence strong{color:var(--ink)}
+.lp-check-next{margin-top:10px!important;color:var(--ink);font-size:14.5px;line-height:1.58}
+.lp-check-rule{margin-top:9px!important;color:var(--muted);font-size:12.5px;line-height:1.5}
+.checklist-limit{max-width:900px;margin:16px 2px 0;color:var(--muted);font-size:13.5px;line-height:1.6}
+
 /* ---------- diverging price bands ---------- */
 .bands{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:10px clamp(16px,2.6vw,32px) 16px}
 .band-head{display:grid;grid-template-columns:1fr 190px 1fr;gap:22px;padding:14px 0 4px;
@@ -408,6 +434,8 @@ td.mono{white-space:nowrap;overflow-wrap:normal}
   .month-row .month-largest{grid-column:1/-1;text-align:left}
   .month-row>span:nth-child(2){grid-column:1/-1;order:5}
   .section-head{margin:48px 0 18px}
+  .lp-check{grid-template-columns:1fr;gap:14px;padding:21px}
+  .lp-check-status{align-items:center}
   .kicker-date{display:none}
 }
 @media(max-width:560px){

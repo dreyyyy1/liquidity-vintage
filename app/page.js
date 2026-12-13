@@ -34,7 +34,8 @@ export default function Home() {
           <p className="lede">
             A reserve number only shows a pool as it stands. Liquidity Vintage replays the liquidity
             adds and removes CoinGecko returns (the newest 250 at most), so a trader or LP can see what price the money moved at,
-            when it moved, and how few senders moved it, then open the Solana transaction behind it.
+            when it moved, and how few senders moved it, then open the Solana transaction behind it. A
+            &ldquo;Before you LP&rdquo; checklist turns that history into what to verify next, without a score.
           </p>
           <div className="cta-row">
             <Link className="cta primary" href={`/pool/${whx.address}`}>See the WHX evidence</Link>

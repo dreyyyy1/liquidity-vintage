@@ -5,6 +5,7 @@ import { choosePoolSource } from '../../../lib/coingecko-adapter';
 import { analyze, BAND_LABELS, directionOf, DEX_NAMES } from '../../../lib/vintage';
 import { usd, usdCompact, price, multiple, pct, short, txUrl, accountUrl, date, dateTime, monthLabel, count } from '../../../lib/format';
 import EventTable from '../../../components/EventTable';
+import BeforeLpChecklist from '../../../components/BeforeLpChecklist';
 import { Attribution, HonestyNote, Methodology, PoolCard } from '../../../components/ui';
 import { EventPlot, PlotLegend, BandChart, MonthChart, ShareBar } from '../../../components/charts';
 
@@ -141,6 +142,8 @@ function Detail({ pool, mode, fetchedAt, notice }) {
             <HonestyNote />
           </>
         )}
+
+        <BeforeLpChecklist pool={pool} analysis={a} fetchedAt={fetchedAt} shownPrice={shownPrice} />
 
         <div className="section-head"><p className="section-no">01 · The ledger</p><h2>Key numbers</h2><p>Gross historical flow versus the {shownPrice}, {dateTime(fetchedAt)}.</p></div>
         <div className="stat-grid">
